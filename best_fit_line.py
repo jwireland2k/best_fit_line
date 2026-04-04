@@ -2,7 +2,7 @@
 import matplotlib.pyplot as plt
 
 x = [1, 2, 3, 4, 5, 6, 7, 8, 9]
-y = [2, 3, 1, 3, 2, 4, 3, 5, 6]
+y = [2, 3, 1, 3, 2, 3, 3, 5, 6]
 new_y = [0] * len(x)
 error = [0] * len(x)
 
@@ -66,25 +66,39 @@ error, error_total, error_total_absolute = error_calc(new_y)
 
 first_half_error = error[:len(error)//2]
 last_half_error = error[len(error)//2:]
-first_half_error_avg = sum(first_half_error)/len(first_half_error) 
-last_half_error_avg = sum(last_half_error)/len(last_half_error) 
+first_half_error_avg = sum(first_half_error)/len(first_half_error)
+last_half_error_avg = sum(last_half_error)/len(last_half_error)
 error_diff = last_half_error_avg-first_half_error_avg # this error calculation should  mean the iterative result gets to a result similar to the half average method
 
-while abs(error_diff)>0.05: # this levels the gradient out such that it makes the first and last half errors equivalent
-    if last_half_error_avg>first_half_error_avg+0.05: 
+num_loops = 0 # initialise loop tracking variable
+iterator_limit = 310 # set limit of iterator while loop
+
+while abs(error_diff)>0.005 and num_loops<iterator_limit: # this levels the gradient out such that it makes the first and last half errors equivalent
+    if last_half_error_avg>first_half_error_avg+0.005:
         gradient-=0.0005
-    elif last_half_error_avg<first_half_error_avg+0.05:
+    elif last_half_error_avg<first_half_error_avg-0.005:
         gradient+=0.0005
-    else: # Once line has correct steepness, the y intercept is manipulated to reduce total error
-        y_intercept-=error_total/len(x)
     new_y = new_y_list(gradient, y_intercept)
     error, error_total, error_total_absolute = error_calc(new_y)
     first_half_error = error[:len(error)//2]
     last_half_error = error[len(error)//2:]
-    first_half_error_avg = sum(first_half_error)/len(first_half_error) 
-    last_half_error_avg = sum(last_half_error)/len(last_half_error) 
-    error_diff = last_half_error_avg-first_half_error_avg 
+    first_half_error_avg = sum(first_half_error)/len(first_half_error)
+    last_half_error_avg = sum(last_half_error)/len(last_half_error)
+    error_diff = last_half_error_avg-first_half_error_avg
+    num_loops+=1
 
+if num_loops >= iterator_limit:
+    print(f'Unable to converge within iterator limit of {iterator_limit}')
+
+y_intercept-=error_total/len(x) # Once line has correct steepness, the y intercept is manipulated to reduce total error to zero
+new_y = new_y_list(gradient, y_intercept)
+error, error_total, error_total_absolute = error_calc(new_y)
+first_half_error = error[:len(error)//2]
+last_half_error = error[len(error)//2:]
+first_half_error_avg = sum(first_half_error)/len(first_half_error)
+last_half_error_avg = sum(last_half_error)/len(last_half_error)
+error_diff = last_half_error_avg-first_half_error_avg
+print(num_loops)
 plot_fit_line_and_error("Iterative",'m')
 plt.legend(loc='best')
 plt.show()
