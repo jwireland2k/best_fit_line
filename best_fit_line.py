@@ -1,8 +1,10 @@
 """import of mpl pyplot package for plotting"""
 import matplotlib.pyplot as plt
+import datetime
 
-x = [1, 2, 3, 4, 5, 6, 7, 8, 9]
-y = [2, 3, 1, 3, 2, 3, 3, 5, 6]
+x = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+y = [87.2, 86.4, 87.0, 86.8, 85.4, 86.0, 85.6, 85.2, 85.6, 85.6, 85.4, 85.6, 84.0, 85.0, 84.4, 84.0, 82.8, 83.8, 83.0, 83.2, 83.6, 83.8, 83.4]
+
 new_y = [0] * len(x)
 error = [0] * len(x)
 
@@ -101,4 +103,6 @@ error_diff = last_half_error_avg-first_half_error_avg
 print(num_loops)
 plot_fit_line_and_error("Iterative",'m')
 plt.legend(loc='best')
+plt.xlabel('Sample Point #')
+plt.ylabel('Weight (kg)')
 plt.show()
